@@ -126,8 +126,9 @@ supabase link --project-ref <your-project-ref>
 supabase db push
 ```
 
-The migration is idempotent for table creation and indexes; policies are created once, so run the
-migration once per project.
+The migration is idempotent for table creation, indexes, and seed rows; policies are created
+once, so run the migration once per project. The seed rows use fixed UUIDs, so re-running the
+insert will not duplicate them.
 
 The schema includes a public read policy for the demo (anon and authenticated can select), and
 insert/update/delete policies for authenticated users. The API's service role bypasses RLS. For

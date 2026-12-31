@@ -43,3 +43,29 @@ create policy "Authenticated users can delete todos"
 
 grant select on public.todos to anon, authenticated;
 grant insert, update, delete on public.todos to authenticated;
+
+-- Sample rows with fixed IDs so re-running the migration does not duplicate them.
+insert into public.todos (id, title, notes, priority, completed)
+values
+  (
+    '11111111-1111-4111-8111-111111111111',
+    'Try the MiniSearch demo',
+    'Search the catalog, then open any result to see the detail route.',
+    'high',
+    false
+  ),
+  (
+    '22222222-2222-4222-8222-222222222222',
+    'Check the API health endpoint',
+    'The API reports Supabase status at /api/health.',
+    'normal',
+    false
+  ),
+  (
+    '33333333-3333-4333-8333-333333333333',
+    'Read the migration and policies',
+    'Review RLS before switching to private per-user data.',
+    'low',
+    true
+  )
+on conflict (id) do nothing;
